@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokosepatu - Melangkah dengan Gaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #333333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2563eb;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .nav-menu a {
+            margin: 0 15px;
+            font-weight: 500;
+            color: #4b5563;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #2563eb;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icons button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #4b5563;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-icons button:hover {
+            color: #2563eb;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            font-size: 11px;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 80px 20px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .tagline {
+            color: #2563eb;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin: 15px 0;
+            color: #111827;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            color: #2563eb;
+        }
+
+        .hero-text p {
+            color: #4b5563;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons .btn-primary {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-right: 15px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .hero-buttons .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .hero-buttons .btn-secondary {
+            background: white;
+            color: #333;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid #e5e7eb;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background: #f3f4f6;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 15px;
+            transform: rotate(-5deg);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .hero-image img:hover {
+            transform: rotate(0deg);
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            background: white;
+            padding: 40px 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 32px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* --- CATEGORY FILTER --- */
+        .category-filter {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Agar rapi saat dibuka di HP */
+        }
+
+        .filter-btn {
+            background-color: white;
+            color: #4b5563;
+            border: 1px solid #e5e7eb;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .filter-btn.active {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        /* --- PRODUCTS --- */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .section-header p {
+            color: #6b7280;
+        }
+
+        .view-all {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            position: relative;
+            background: #f3f4f6;
+            padding-top: 100%;
+        }
+
+        .product-img img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .label {
+            position: absolute;
+            top: 10px; left: 10px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .label.hot { background: #ef4444; }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .category {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            margin: 5px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rating {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .rating span {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .product-price-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .add-to-cart {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #1d4ed8;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: #111827;
+            color: #d1d5db;
+            padding: 60px 20px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3 span { color: #2563eb; }
+        .footer-col h4 { color: white; margin-bottom: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col p { margin-bottom: 10px; font-size: 14px; }
+        .footer-col i { color: #2563eb; margin-right: 8px; }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1f2937;
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* --- RESPONSIVE DESAIN --- */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text h1 { font-size: 36px; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">TOKO<span>SEPATU</span></a>
+            <div class="nav-menu">
+                <a href="#" class="active">Home</a>
+                <a href="#">Produk</a>
+                <a href="#">Kategori</a>
+                <a href="#">Tentang Kami</a>
+            </div>
+            <div class="nav-icons">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button><i class="fa-solid fa-user"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="tagline">Koleksi Terbaru 2026</span>
+                <h1>Melangkah Lebih <br><span>Percaya Diri</span></h1>
+                <p>Temukan koleksi sepatu terbaik dengan kenyamanan maksimal dan desain tren masa kini untuk menemani setiap aktivitas harianmu.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Belanja Sekarang</a>
+                    <a href="#" class="btn-secondary">Lihat Promo</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" alt="Sepatu Hero">
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Gratis Ongkir</h3>
+                <p>S&K berlaku untuk seluruh wilayah Indonesia</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>100% Original</h3>
+                <p>Jaminan uang kembali jika produk palsu</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-arrow-rotate-left"></i>
+                <h3>Retur Mudah</h3>
+                <p>Garansi tukar ukuran dalam waktu 7 hari</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="products-section">
+        <div class="section-header">
+            <div>
+                <h2>Produk Terpopuler</h2>
+                <p>Pilihan sepatu paling dicari bulan ini</p>
+            </div>
+            <a href="#" class="view-all">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-filter">
+            <button class="filter-btn active">Semua</button>
+            <button class="filter-btn">Running</button>
+            <button class="filter-btn">Casual</button>
+            <button class="filter-btn">Sport</button>
+            <button class="filter-btn">Formal</button>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=400&auto=format&fit=crop" alt="Sepatu 1">
+                    <span class="label hot">Hot</span>
+                </div>
+                <div class="product-info">
+                    <span class="category">Sneakers</span>
+                    <h3>Sporty Crimson X</h3>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <span>(45)</span>
+                    </div>
+                    <div class="product-price-action">
+                        <span class="price">Rp 749.000</span>
+                        <button class="add-to-cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=400&auto=format&fit=crop" alt="Sepatu 2">
+                </div>
+                <div class="product-info">
+                    <span class="category">Running</span>
+                    <h3>Neon Sprint Zoom</h3>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                        <span>(28)</span>
+                    </div>
+                    <div class="product-price-action">
+                        <span class="price">Rp 899.000</span>
+                        <button class="add-to-cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=400&auto=format&fit=crop" alt="Sepatu 3">
+                </div>
+                <div class="product-info">
+                    <span class="category">Casual</span>
+                    <h3>Classic White Minimalist</h3>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <span>(51)</span>
+                    </div>
+                    <div class="product-price-action">
+                        <span class="price">Rp 550.000</span>
+                        <button class="add-to-cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>TOKO<span>SEPATU</span></h3>
+                <p>Penyedia sepatu terbaik, berkualitas, dan trendi sejak tahun 2020.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tautan Pintar</h4>
+                <ul>
+                    <li><a href="#">Semua Produk</a></li>
+                    <li><a href="#">Cara Pemesanan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <p><i class="fa-solid fa-envelope"></i> support@tokosepatu.com</p>
+                <p><i class="fa-solid fa-phone"></i> +62 812-3456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 TOKOSEPATU. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

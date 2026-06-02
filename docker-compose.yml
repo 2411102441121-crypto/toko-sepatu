@@ -1,0 +1,38 @@
+services:
+  app:
+    restart: always
+    container_name: toko_sepatu
+    environment:
+      - TZ=Asia/Makassar
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: gunicorn mysite.wsgi:application --bind 0.0.0.0:8000 --workers 8
+#   celery:
+#     restart: always
+#     container_name: toko_sepatu_celery
+#     environment:
+#       - TZ=Asia/Makassar
+#     build:
+#       context: .
+#     command: celery -A mysite worker -l info
+#     volumes:
+#       - .:/app
+#     depends_on:
+#       - app
+#       - redis
+
+#   redis:
+#     restart: always
+#     container_name: toko_sepatu_redis
+#     image: redis:latest
+#     # ports:
+#     #   - "63791:6379"
+#     volumes:
+#       - toko_sepatu_volume:/data
+
+# volumes:
+#   toko_sepatu_volume:
