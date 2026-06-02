@@ -15,6 +15,11 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        /* Menambahkan efek scroll yang halus saat menu diklik */
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #f9fafb;
             color: #333333;
@@ -215,7 +220,7 @@
             display: flex;
             gap: 12px;
             margin-bottom: 30px;
-            flex-wrap: wrap; /* Agar rapi saat dibuka di HP */
+            flex-wrap: wrap;
         }
 
         .filter-btn {
@@ -247,6 +252,8 @@
             max-width: 1200px;
             margin: 60px auto;
             padding: 0 20px;
+            /* Memberikan ruang agar saat scroll otomatis, judul tidak tertutup navbar */
+            scroll-margin-top: 100px; 
         }
 
         .section-header {
@@ -282,6 +289,7 @@
             overflow: hidden;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             transition: transform 0.3s, box-shadow 0.3s;
+            display: block;
         }
 
         .product-card:hover {
@@ -331,6 +339,7 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            color: #111827;
         }
 
         .rating {
@@ -419,8 +428,8 @@
         <div class="nav-container">
             <a href="#" class="logo">TOKO<span>SEPATU</span></a>
             <div class="nav-menu">
-                <a href="#" class="active">Home</a>
-                <a href="#">Produk</a>
+                <a href="{% url 'home' %}" class="active">Home</a>
+                <a href="{% url 'products_page' %}">Produk</a>
                 <a href="#">Kategori</a>
                 <a href="#">Tentang Kami</a>
             </div>
@@ -442,7 +451,7 @@
                 <h1>Melangkah Lebih <br><span>Percaya Diri</span></h1>
                 <p>Temukan koleksi sepatu terbaik dengan kenyamanan maksimal dan desain tren masa kini untuk menemani setiap aktivitas harianmu.</p>
                 <div class="hero-buttons">
-                    <a href="#" class="btn-primary">Belanja Sekarang</a>
+                    <a href="#produk-section" class="btn-primary">Belanja Sekarang</a>
                     <a href="#" class="btn-secondary">Lihat Promo</a>
                 </div>
             </div>
@@ -472,7 +481,7 @@
         </div>
     </section>
 
-    <main class="products-section">
+    <main class="products-section" id="produk-section">
         <div class="section-header">
             <div>
                 <h2>Produk Terpopuler</h2>
@@ -490,7 +499,7 @@
         </div>
 
         <div class="products-grid">
-            <div class="product-card">
+            <a href="/product/1/" class="product-card">
                 <div class="product-img">
                     <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=400&auto=format&fit=crop" alt="Sepatu 1">
                     <span class="label hot">Hot</span>
@@ -504,12 +513,12 @@
                     </div>
                     <div class="product-price-action">
                         <span class="price">Rp 749.000</span>
-                        <button class="add-to-cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                        <button class="add-to-cart" onclick="event.preventDefault();"><i class="fa-solid fa-bag-shopping"></i></button>
                     </div>
                 </div>
-            </div>
+            </a>
 
-            <div class="product-card">
+            <a href="/product/2/" class="product-card">
                 <div class="product-img">
                     <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=400&auto=format&fit=crop" alt="Sepatu 2">
                 </div>
@@ -522,12 +531,12 @@
                     </div>
                     <div class="product-price-action">
                         <span class="price">Rp 899.000</span>
-                        <button class="add-to-cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                        <button class="add-to-cart" onclick="event.preventDefault();"><i class="fa-solid fa-bag-shopping"></i></button>
                     </div>
                 </div>
-            </div>
+            </a>
 
-            <div class="product-card">
+            <a href="/product/3/" class="product-card">
                 <div class="product-img">
                     <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=400&auto=format&fit=crop" alt="Sepatu 3">
                 </div>
@@ -540,10 +549,10 @@
                     </div>
                     <div class="product-price-action">
                         <span class="price">Rp 550.000</span>
-                        <button class="add-to-cart"><i class="fa-solid fa-bag-shopping"></i></button>
+                        <button class="add-to-cart" onclick="event.preventDefault();"><i class="fa-solid fa-bag-shopping"></i></button>
                     </div>
                 </div>
-            </div>
+            </a>
         </div>
     </main>
 
@@ -556,7 +565,7 @@
             <div class="footer-col">
                 <h4>Tautan Pintar</h4>
                 <ul>
-                    <li><a href="#">Semua Produk</a></li>
+                    <li><a href="#produk-section">Semua Produk</a></li>
                     <li><a href="#">Cara Pemesanan</a></li>
                     <li><a href="#">Kebijakan Privasi</a></li>
                 </ul>

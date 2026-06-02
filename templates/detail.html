@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Tokosepatu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body { background-color: #f9fafb; color: #333333; padding: 40px 20px; }
+        
+        .container {
+            max-width: 900px; margin: 0 auto;
+            background: white; border-radius: 16px;
+            overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #2563eb; font-weight: 600; margin-bottom: 20px;
+            text-decoration: none;
+        }
+        .product-image {
+            background: #f3f4f6; display: flex; align-items: center;
+            justify-content: center; padding: 30px;
+        }
+        .product-image img { width: 100%; max-height: 400px; object-fit: contain; }
+        .product-details { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .category { color: #2563eb; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        h2 { font-size: 32px; color: #111827; margin: 10px 0; }
+        .desc { color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
+        .size-select { margin-bottom: 25px; }
+        .size-select p { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+        .sizes { display: flex; gap: 10px; }
+        .size-box { border: 1px solid #e5e7eb; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .size-box:hover, .size-box.active { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+        .footer-action { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e5e7eb; padding-top: 20px; }
+        .price { font-size: 26px; font-weight: 800; color: #111827; }
+        .btn-cart { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .btn-cart:hover { background: #1d4ed8; }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 900px; margin: 0 auto;">
+        <a href="/" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Kembali ke Toko</a>
+        
+        <div class="container">
+            <div class="product-image">
+                <img src="{{ image }}" alt="{{ name }}">
+            </div>
+            <div class="product-details">
+                <span class="category">{{ category }}</span>
+                <h2>{{ name }}</h2>
+                <p class="desc">{{ desc }}</p>
+                
+                <div class="size-select">
+                    <p>Pilih Ukuran (EU):</p>
+                    <div class="sizes">
+                        <div class="size-box active">40</div>
+                        <div class="size-box">41</div>
+                        <div class="size-box">42</div>
+                        <div class="size-box">43</div>
+                    </div>
+                </div>
+
+                <div class="footer-action">
+                    <span class="price">{{ price }}</span>
+                    <button class="btn-cart"><i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
